@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einsatzauftrag – TZ-App</title>
+  <meta name="description" content="Einsatzauftrag (Fb Fü 3) ausfüllen – PDF, Vorschau, Link und QR-Code, viele Aufträge aus Excel oder CSV. Daten bleiben lokal im Browser.">
+  <meta name="theme-color" content="#003399">
+  <script>try{var t=localStorage.getItem('tz-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t}catch(e){}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="kopf">
+    <button class="nur-mobil knopf-flach" id="btn-liste" aria-label="Liste anzeigen">☰</button>
+    <a class="knopf-start" id="btn-apps" href="https://lukas2138.github.io/tz-app-startseite/" title="Zur Übersicht aller TZ-Apps">←&nbsp;<span class="nur-breit">Alle </span>Apps</a>
+    <a class="knopf-start" id="btn-anleitung" href="anleitung.html" title="Anleitung: Nutzung und Möglichkeiten der App"><span class="nur-breit">Anleitung</span><span class="nur-schmal">?</span></a>
+    <h1>Einsatzauftrag</h1>
+    <span class="kopf-hinweis">Daten bleiben lokal auf diesem Gerät</span>
+    <button class="knopf-start" id="btn-thema" type="button"><span class="thema-symbol" data-thema-symbol></span><span class="nur-breit">&nbsp;Darstellung: <span data-thema-text>Automatisch</span></span></button>
+    <button class="knopf primaer" id="btn-neu"><span class="nur-breit">+ Neuer Einsatzauftrag</span><span class="nur-schmal">+ Neu</span></button>
+  </header>
+
+  <div class="raster">
+    <aside class="liste" id="liste">
+      <h2>Einsatzaufträge</h2>
+      <ul id="auftraege"></ul>
+      <div class="liste-aktionen">
+        <h3>Weitergabe empfangen</h3>
+        <button class="knopf" id="btn-qr-lesen">▦ QR-Code einlesen</button>
+        <label class="knopf">⤒ Auftrag einlesen (PDF/Datei)<input type="file" id="datei-import" accept="application/pdf,.pdf,application/json,.json" hidden></label>
+        <h3>Viele auf einmal</h3>
+        <button class="knopf" id="btn-tabelle">▤ Excel-/CSV-Tabelle</button>
+        <h3>Sicherung</h3>
+        <button class="knopf" id="btn-alle-sichern">⤓ Alle als Datei sichern</button>
+        <p class="hinweis">Eingelesene Einsatzaufträge kommen immer neu in die Liste. Vorhandene werden nie überschrieben.</p>
+      </div>
+    </aside>
+
+    <main class="editor" id="editor">
+      <section class="karte">
+        <div class="status">
+          <span class="marke" id="seiten">1 Seite</span>
+          <span class="marke warn" id="uebung-marke" hidden>ÜBUNG</span>
+          <span class="marke grau" id="herkunft" hidden>Eingelesen</span>
+        </div>
+        <div class="feldreihe">
+          <label class="feld feld-breit">Absender
+            <input data-feld="absender" autocomplete="off" placeholder="z. B. ZTr TZ OV Lehrte">
+          </label>
+          <label class="feld feld-nr">Lfd. Nr.
+            <input data-feld="laufendeNummer" autocomplete="off">
+          </label>
+        </div>
+        <div class="feldreihe">
+          <label class="feld feld-breit">Für den Einsatz
+            <input data-feld="einsatz" autocomplete="off" placeholder="z. B. Hochwasser 2026">
+          </label>
+          <label class="feld feld-breit">Empfänger
+            <input data-feld="empfaenger" autocomplete="off" placeholder="z. B. B-Gruppe">
+          </label>
+        </div>
+        <label class="schalter uebung-wahl"><input type="checkbox" id="f-uebung"> Übung – Wasserzeichen „ÜBUNG“ auf jeder Seite</label>
+      </section>
+
+      <section class="karte abschnitt">
+        <div class="abschnitt-kopf">
+          <h2>1. Lage</h2>
+        </div>
+        <label class="feld">1a · Gefahren- / Schadenlage
+          <textarea data-feld="1a" rows="2"></textarea>
+        </label>
+        <label class="feld">1b · Eigene Lage
+          <textarea data-feld="1b" rows="1"></textarea>
+        </label>
+        <label class="feld">1c · Unterstellung und Abgabe von Kräften
+          <textarea data-feld="1c" rows="1"></textarea>
+        </label>
+      </section>
+
+      <section class="karte abschnitt">
+        <div class="abschnitt-kopf">
+          <h2>2. Auftrag</h2>
+        </div>
+        <label class="feld">Erhaltener Auftrag
+          <textarea data-feld="auftrag" rows="3"></textarea>
+        </label>
+      </section>
+
+      <section class="karte abschnitt">
+        <div class="abschnitt-kopf">
+          <h2>3. Durchführung</h2>
+        </div>
+        <label class="feld">3a · Schwerpunkt, eigene Absicht
+          <textarea data-feld="3a" rows="2"></textarea>
+        </label>
+        <label class="feld">3b · Einzelaufträge
+          <textarea data-feld="3b" rows="2"></textarea>
+        </label>
+        <label class="feld">3c · Zusammenarbeit mit anderen Kräften und Koordinierung, Zeitangaben, Schutzmaßnahmen
+          <textarea data-feld="3c" rows="2"></textarea>
+        </label>
+      </section>
+
+      <section class="karte abschnitt">
+        <div class="abschnitt-kopf">
+          <h2>4. Logistik</h2>
+        </div>
+        <label class="feld">4a · Verpflegung
+          <textarea data-feld="4a" rows="1"></textarea>
+        </label>
+        <label class="feld">4b · Verbrauchsgüter
+          <textarea data-feld="4b" rows="1"></textarea>
+        </label>
+        <label class="feld">4c · Betriebsstoff
+          <textarea data-feld="4c" rows="1"></textarea>
+        </label>
+        <label class="feld">4d · Instandsetzung
+          <textarea data-feld="4d" rows="1"></textarea>
+        </label>
+        <label class="feld">4e · Medizinische Versorgung
+          <textarea data-feld="4e" rows="1"></textarea>
+        </label>
+        <label class="feld">4f · Unterbringung
+          <textarea data-feld="4f" rows="1"></textarea>
+        </label>
+        <label class="feld">4g · Haushalt, Handkasse, Abrechnung
+          <textarea data-feld="4g" rows="1"></textarea>
+        </label>
+      </section>
+
+      <section class="karte abschnitt">
+        <div class="abschnitt-kopf">
+          <h2>5. Führung und Verbindung</h2>
+        </div>
+        <p class="hinweis">Telekommunikationsverbindungen und Meldewesen, Führungsstellen, Einsatzleitungen, Platz des Führers – je Feld eine Zeile im Vordruck.</p>
+        <div id="fuehrung" class="fuehrung"></div>
+        <button class="knopf" id="btn-zeile" type="button">+ Weitere Zeile</button>
+      </section>
+
+      <section class="karte">
+        <div class="abschnitt-kopf">
+          <h2>Unterschrift und Absendung</h2>
+        </div>
+        <div class="feldreihe">
+          <label class="feld feld-breit">Ort, Datum
+            <input data-feld="ortDatum" autocomplete="off" placeholder="z. B. Lehrte, 15DEZ26">
+          </label>
+          <button class="knopf" id="btn-heute" type="button" title="Datum von heute hinter den Ort setzen">Heute</button>
+        </div>
+        <div class="feldreihe">
+          <label class="feld feld-breit">Unterschrift (Name, freiwillig)
+            <input data-feld="unterschrift" autocomplete="off">
+          </label>
+          <label class="feld feld-breit">Dienststelle
+            <input data-feld="dienststelle" autocomplete="off">
+          </label>
+        </div>
+        <div class="feldreihe">
+          <label class="feld feld-kurz">Abgesandt am
+            <input data-feld="abgesandtAm" autocomplete="off" placeholder="TTMMMJJ">
+          </label>
+          <label class="feld feld-kurz">um
+            <input data-feld="abgesandtUm" autocomplete="off" placeholder="hhmm">
+          </label>
+          <label class="feld feld-breit">von
+            <input data-feld="abgesandtVon" autocomplete="off">
+          </label>
+          <button class="knopf" id="btn-jetzt" type="button" title="Datum und Uhrzeit der Absendung auf jetzt setzen">Jetzt</button>
+        </div>
+      </section>
+
+      <section class="karte aktionen">
+        <button class="knopf primaer" id="btn-pdf">⤓ PDF</button>
+        <button class="knopf" id="btn-drucken">⎙ Drucken</button>
+        <button class="knopf" id="btn-pdf-teilen" hidden>↗ PDF teilen …</button>
+        <button class="knopf" id="btn-teilen">▦ Link &amp; QR-Code</button>
+        <button class="knopf" id="btn-naechster" title="Neuer Auftrag im selben Rahmen: Empfänger, Auftrag, Durchführung und Abgesandt (am, um) leer, lfd. Nr. hochgezählt">⏭ Nächster Auftrag</button>
+        <button class="knopf" id="btn-kopieren" title="Derselbe Auftrag an einen weiteren Empfänger: nur Empfänger und Abgesandt (am, um) leer, lfd. Nr. hochgezählt">⧉ Auftrag kopieren</button>
+        <span class="trenner"></span>
+        <button class="knopf" id="btn-einstellungen">⚙ Kopf und Schrift</button>
+        <button class="knopf gefahr" id="btn-loeschen">Vom Gerät löschen</button>
+      </section>
+    </main>
+
+    <section class="karte vorschau" aria-labelledby="vorschau-titel">
+      <div class="abschnitt-kopf">
+        <h2 id="vorschau-titel">Vorschau</h2>
+        <span class="hinweis merke" id="vorschau-stand"></span>
+      </div>
+      <p class="hinweis" id="seiten-hinweis" hidden></p>
+      <div class="vorschau-seiten" id="vorschau"></div>
+    </section>
+  </div>
+
+  <dialog id="dlg-teilen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Link &amp; QR-Code</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">Wer den Link öffnet oder die QR-Codes einliest, bekommt den Einsatzauftrag auf sein Gerät und kann ihn dort weiterbearbeiten. Die Daten stehen hinter dem „#“ und werden nicht an einen Server übertragen.</p>
+    <p class="hinweis" id="teilen-umfang"></p>
+    <div class="qr" id="qr"></div>
+    <div class="blaettern" id="qr-blaettern">
+      <button class="knopf" id="qr-zurueck" aria-label="vorheriger Code">‹</button>
+      <span id="qr-stand"></span>
+      <button class="knopf" id="qr-weiter" aria-label="nächster Code">›</button>
+    </div>
+    <textarea id="link" rows="3" readonly></textarea>
+    <div class="aktionen">
+      <button class="knopf primaer" id="btn-link-kopieren">Link kopieren</button>
+      <button class="knopf" id="btn-link-teilen" hidden>Link teilen …</button>
+      <button class="knopf" id="btn-qr-png">QR-Code als PNG</button>
+      <button class="knopf" id="btn-qr-pdf">QR-Codes als PDF</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-einstellungen" class="dialog dialog-mittel">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Kopf und Schrift</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">Gilt für alle Einsatzaufträge auf diesem Gerät und wird sofort gespeichert. Leere Felder bedeuten: „Fb Fü 3“ und „Technisches Hilfswerk“.</p>
+    <div class="feldreihe">
+      <label class="feld feld-nr">Kennung (links)
+        <input id="e-kennung" autocomplete="off" placeholder="Fb Fü 3">
+      </label>
+      <label class="feld feld-breit">Organisation (rechts, bis zu drei Zeilen)
+        <textarea id="e-organisation" rows="2" placeholder="Technisches&#10;Hilfswerk"></textarea>
+      </label>
+    </div>
+    <div class="aktionen">
+      <label class="knopf">🖼 Logo wählen<input type="file" id="e-logo" accept="image/*" hidden></label>
+      <button class="knopf" id="e-logo-weg" hidden>Logo entfernen</button>
+      <span class="hinweis merke" id="e-logo-stand"></span>
+    </div>
+    <label class="schalter"><input type="checkbox" id="e-fest10"> Immer Schrift 10 pt (sonst automatisch 10 bis 8 pt, damit der Auftrag möglichst auf eine Seite passt)</label>
+  </dialog>
+
+  <dialog id="dlg-tabelle" class="dialog">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Excel-/CSV-Tabelle</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">Eine Zeile je Einsatzauftrag, eine Spalte je Feld des Vordrucks. Die Spalten werden an der Überschrift erkannt.</p>
+    <div class="aktionen">
+      <button class="knopf" id="t-vorlage-xlsx">⤓ Excel-Vorlage</button>
+      <button class="knopf" id="t-vorlage-csv">⤓ CSV-Vorlage</button>
+      <label class="knopf primaer">⤒ Tabelle wählen<input type="file" id="t-datei" accept=".xlsx,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label>
+    </div>
+    <p class="qrl-status" id="t-status" role="status"></p>
+    <ul class="hinweis t-hinweise" id="t-hinweise"></ul>
+    <div class="tabelle-rahmen" id="t-rahmen" hidden>
+      <table class="etb-tabelle">
+        <thead><tr><th>Zeile</th><th>Lfd. Nr.</th><th>Empfänger</th><th>Auftrag</th><th>Seiten</th></tr></thead>
+        <tbody id="t-zeilen"></tbody>
+      </table>
+    </div>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="t-pdf" disabled>⤓ Alle in einer PDF</button>
+      <button class="knopf primaer" id="t-uebernehmen" disabled>In die Liste übernehmen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-loeschen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Vom Gerät löschen</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p>Der Einsatzauftrag „<strong id="loeschen-name"></strong>“ wird von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</p>
+    <p class="hinweis">Vorher als PDF sichern. Weitergegebene Fassungen auf anderen Geräten bleiben erhalten.</p>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="loeschen-sichern">⤓ PDF sichern</button>
+      <button class="knopf" id="loeschen-abbrechen">Abbrechen</button>
+      <button class="knopf gefahr-voll" id="loeschen-ok">Löschen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-qr-lesen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>QR-Code einlesen</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">QR-Codes nacheinander vor die Kamera halten – bei mehreren Codes alle Teile. Oder ein Foto bzw. einen Screenshot wählen.</p>
+    <div class="kamera" id="qrl-kamera" hidden>
+      <video id="qrl-video" playsinline muted></video>
+      <div class="kamera-rahmen"></div>
+    </div>
+    <p class="qrl-status" id="qrl-status"></p>
+    <div class="start-sicherung">
+      <button class="knopf" id="qrl-kamera-btn">📷 Kamera starten</button>
+      <label class="knopf">🖼 Foto/Bild wählen<input type="file" id="qrl-datei" accept="image/*" multiple hidden></label>
+      <button class="knopf" id="qrl-handy-btn" title="Ein Smartphone als Kamera verwenden – z. B. für einen PC ohne Kamera">📱 Handy als Scanner</button>
+    </div>
+    <div class="handy-koppeln" id="qrl-handy" hidden>
+      <p class="hinweis">Diesen Code mit der Kamera des Smartphones scannen. Die App öffnet sich dort als Scanner; jeder damit gelesene QR-Code kommt hier an. PC und Handy brauchen Internet für den Verbindungsaufbau.</p>
+      <div class="qr qr-klein" id="qrl-handy-qr"></div>
+      <p class="qrl-status" id="qrl-handy-status"></p>
+      <button class="knopf" id="qrl-handy-ende">Verbindung beenden</button>
+    </div>
+    <ul class="qrl-liste" id="qrl-liste"></ul>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="qrl-abbrechen">Abbrechen</button>
+      <button class="knopf primaer" id="qrl-uebernehmen" disabled>Übernehmen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-fernscanner" class="dialog dialog-schmal">
+    <div class="dialog-kopf">
+      <h2>Scanner für PC</h2>
+    </div>
+    <p class="qrl-status" id="fs-status">Verbinde mit dem PC …</p>
+    <div class="kamera" id="fs-kamera" hidden>
+      <video id="fs-video" playsinline muted></video>
+      <div class="kamera-rahmen"></div>
+    </div>
+    <p class="hinweis">QR-Codes eines Einsatzauftrags (vom Bildschirm oder ausgedruckt) vor die Kamera halten – sie werden an den PC übertragen und dort eingelesen.</p>
+    <ul class="qrl-liste" id="fs-liste"></ul>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="fs-kamera-btn" hidden>📷 Kamera starten</button>
+      <button class="knopf primaer" id="fs-ende">Beenden</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="meldung" role="status" aria-live="polite"></div>
+
+  <footer class="fuss">
+    Layout nach Vordruck „Einsatzauftrag (Fb Fü 3)“ · Grundlage:
+    <a href="https://github.com/wattnpapa/einsatzauftrag" target="_blank" rel="noopener">wattnpapa/einsatzauftrag</a> (EUPL-1.2) ·
+    <a href="https://github.com/lukas2138/tz-app-einsatzauftrag" target="_blank" rel="noopener">Quellcode</a> ·
+    <a href="anleitung.html">Anleitung</a> ·
+    <a href="impressum.html">Impressum</a>
+  </footer>
+</body>
+</html>

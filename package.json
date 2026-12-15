@@ -1,0 +1,29 @@
+{
+  "name": "tz-app-einsatzauftrag",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "EUPL-1.2",
+  "description": "Einsatzauftrag (Fb Fü 3) ausfüllen – PDF mit Daten, Vorschau, Link und QR-Code, viele Aufträge aus Excel/CSV. Daten bleiben lokal im Browser.",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vitest run && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.4",
+    "jspdf": "^4.2.1",
+    "jsqr": "^1.4.0",
+    "peerjs": "^1.5.5",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

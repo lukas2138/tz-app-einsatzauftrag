@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anleitung – Einsatzauftrag</title>
+  <meta name="theme-color" content="#003399">
+  <script>try{var t=localStorage.getItem('tz-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t}catch(e){}</script>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/thema.ts"></script>
+</head>
+<body class="anleitung-druck">
+  <!--
+    PFLEGEHINWEIS: Diese Anleitung beschreibt den aktuellen Stand der App.
+    Bei JEDER Änderung an Funktionen, Bedienung, Knöpfen, Texten, PDF-Ausgabe oder Weitergabe
+    ist diese Datei im selben Commit mit anzupassen (siehe CLAUDE.md).
+  -->
+  <header class="kopf">
+    <a class="knopf-start" href="./">←&nbsp;Zur App</a>
+    <a class="knopf-start nur-breit" href="https://lukas2138.github.io/tz-app-startseite/">Alle Apps</a>
+    <h1>Anleitung</h1>
+    <span style="margin-left:auto"></span>
+    <button class="knopf-start" id="btn-thema" type="button"><span class="thema-symbol" data-thema-symbol></span><span class="nur-breit">&nbsp;Darstellung: <span data-thema-text>Automatisch</span></span></button>
+    <button class="knopf-start" onclick="window.print()">⎙<span class="nur-breit">&nbsp;Drucken</span></button>
+  </header>
+
+  <main class="textseite anleitung">
+    <section class="karte">
+      <h2>Inhalt</h2>
+      <ol class="inhalt">
+        <li><a href="#ueberblick">Überblick</a></li>
+        <li><a href="#ausfuellen">Einsatzauftrag ausfüllen</a></li>
+        <li><a href="#folge">Nächster Auftrag und Auftrag kopieren</a></li>
+        <li><a href="#pdf">PDF, Drucken und als Datei weiterschicken</a></li>
+        <li><a href="#weitergabe">Link und QR-Code</a></li>
+        <li><a href="#tabelle">Viele Aufträge aus Excel oder CSV</a></li>
+        <li><a href="#kopf">Kopf und Schrift</a></li>
+        <li><a href="#liste">Liste, Sicherung, Löschen</a></li>
+        <li><a href="#darstellung">Darstellung hell/dunkel</a></li>
+        <li><a href="#wichtig">Wichtig zu wissen</a></li>
+      </ol>
+    </section>
+
+    <section class="karte" id="ueberblick">
+      <h2>1. Überblick</h2>
+      <p>Mit der App wird der <strong>Einsatzauftrag nach dem Vordruck Fb Fü 3</strong> ausgefüllt und als PDF ausgegeben –
+        möglichst auf einer A4-Seite. Der Aufbau entspricht dem Vordruck: Absender, Einsatz, lfd. Nr. und Empfänger, dann
+        <em>1. Lage</em>, <em>2. Auftrag</em>, <em>3. Durchführung</em>, <em>4. Logistik</em>, <em>5. Führung und Verbindung</em>,
+        zuletzt Unterschrift und Absendung.</p>
+      <ul>
+        <li>Alle Daten bleiben <strong>lokal auf dem Gerät</strong> im Browser – kein Login, kein Server.</li>
+        <li>Die App funktioniert nach dem ersten Aufruf auch <strong>ohne Internet</strong> und lässt sich über das Browser-Menü
+          („Zum Startbildschirm hinzufügen“ bzw. „App installieren“) wie eine App installieren. Nur die Excel-Funktionen müssen
+          einmal mit Internet benutzt worden sein.</li>
+        <li>Ein Einsatzauftrag bleibt <strong>jederzeit änderbar</strong>. Er wird nicht festgeschrieben – anders als im
+          Einsatztagebuch.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="ausfuellen">
+      <h2>2. Einsatzauftrag ausfüllen</h2>
+      <ol>
+        <li>Oben rechts <strong>„+ Neuer Einsatzauftrag“</strong> tippen (beim ersten Start ist schon ein leerer offen).</li>
+        <li>Felder ausfüllen. Alle sind freiwillig; was leer bleibt, bleibt auch im Vordruck leer. Gespeichert wird beim Tippen.</li>
+        <li>Die <strong>Vorschau</strong> zeigt den Vordruck so, wie er in der PDF steht (auf schmalen Bildschirmen unter dem Formular).</li>
+      </ol>
+      <table class="vergleich">
+        <thead><tr><th>Feld</th><th>Inhalt</th></tr></thead>
+        <tbody>
+          <tr><td>Absender, Empfänger</td><td>wer den Auftrag erteilt und wer ihn erhält</td></tr>
+          <tr><td>Für den Einsatz, Lfd. Nr.</td><td>Bezeichnung des Einsatzes und laufende Nummer des Auftrags</td></tr>
+          <tr><td>1. Lage</td><td>1a Gefahren- / Schadenlage, 1b eigene Lage, 1c Unterstellung und Abgabe von Kräften</td></tr>
+          <tr><td>2. Auftrag</td><td>der erhaltene Auftrag</td></tr>
+          <tr><td>3. Durchführung</td><td>3a Schwerpunkt, eigene Absicht, 3b Einzelaufträge, 3c Zusammenarbeit mit anderen Kräften und
+            Koordinierung, Zeitangaben, Schutzmaßnahmen</td></tr>
+          <tr><td>4. Logistik</td><td>4a Verpflegung, 4b Verbrauchsgüter, 4c Betriebsstoff, 4d Instandsetzung, 4e Medizinische Versorgung,
+            4f Unterbringung, 4g Haushalt, Handkasse, Abrechnung</td></tr>
+          <tr><td>5. Führung und Verbindung</td><td>je Feld eine Zeile im Vordruck; mit <strong>„+ Weitere Zeile“</strong> kommen weitere dazu</td></tr>
+          <tr><td>Ort, Datum</td><td><strong>„Heute“</strong> setzt das Datum im Format <code>TTMMMJJ</code> (z. B. <code>15DEZ26</code>) hinter den Ort</td></tr>
+          <tr><td>Unterschrift</td><td>Name in Druckschrift, freiwillig; unterschrieben wird auf dem Ausdruck</td></tr>
+          <tr><td>Abgesandt am / um / von</td><td><strong>„Jetzt“</strong> setzt Datum (<code>TTMMMJJ</code>) und Uhrzeit (<code>hhmm</code>, z. B. <code>1534</code>) nach der Uhr des Geräts</td></tr>
+        </tbody>
+      </table>
+      <h3>Übung</h3>
+      <p>Mit dem Haken <strong>„Übung“</strong> trägt jede Seite quer das Wasserzeichen „ÜBUNG“, und auch die Fußzeile nennt es. So wird
+        ein Übungsauftrag nicht für einen echten gehalten. In der Liste steht dann „ÜB“ statt „EA“.</p>
+    </section>
+
+    <section class="karte" id="folge">
+      <h2>3. Nächster Auftrag und Auftrag kopieren</h2>
+      <p>Beide Knöpfe legen einen <strong>neuen</strong> Einsatzauftrag an; der bisherige bleibt unverändert in der Liste. Die lfd. Nr.
+        zählt auf die nächste Nummer, die in diesem Einsatz noch frei ist.</p>
+      <table class="vergleich">
+        <thead><tr><th>Knopf</th><th>wird geleert</th><th>geeignet für</th></tr></thead>
+        <tbody>
+          <tr><td><strong>„⏭ Nächster Auftrag“</strong></td><td>Empfänger, 2. Auftrag, 3. Durchführung, Abgesandt (am, um)</td><td>ein weiterer Auftrag bei gleicher Lage</td></tr>
+          <tr><td><strong>„⧉ Auftrag kopieren“</strong></td><td>Empfänger, Abgesandt (am, um)</td><td>derselbe Auftrag an einen weiteren Empfänger</td></tr>
+        </tbody>
+      </table>
+      <p class="hinweis">„Ort, Datum“ und „Abgesandt von“ werden mitgenommen – bitte prüfen. Der Haken „Übung“ bleibt gesetzt.</p>
+    </section>
+
+    <section class="karte" id="pdf">
+      <h2>4. PDF, Drucken und als Datei weiterschicken</h2>
+      <ul>
+        <li><strong>„⤓ PDF“</strong> speichert den Einsatzauftrag (DIN A4 hoch), <strong>„⎙ Drucken“</strong> öffnet dieselbe PDF zum Drucken.</li>
+        <li><strong>„↗ PDF teilen …“</strong> (auf Geräten, die das können) öffnet das Teilen-Menü – z. B. Messenger, E-Mail oder AirDrop.
+          Lehnt der Browser das ab, wird die PDF gespeichert.</li>
+        <li><strong>Eine Seite, wenn möglich:</strong> Die Schrift wird von 10 bis auf 8 pt verkleinert. Reicht das nicht, läuft der
+          Auftrag auf weiteren Seiten weiter. Dort stehen Kopf, lfd. Nr. und „Seite x von y“. Text in den Abschnitten wird nie
+          abgeschnitten; nur lfd. Nr. und „Abgesandt“ werden bei Überlänge mit „…“ gekürzt. Oben steht, wie viele Seiten es sind.</li>
+        <li><strong>Die PDF enthält die Eingaben zusätzlich als Daten.</strong> Der Empfänger kann sie in der App einlesen und
+          weiterbearbeiten. Das gilt nicht für Ausdrucke und Scans und meist auch nicht für PDFs, die in einem anderen Programm neu gespeichert wurden.</li>
+        <li>Dateiname: <code>Einsatzauftrag_Nr12_B-Gruppe_15DEZ26.pdf</code> (Nr., Empfänger, Tag des Speicherns).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="weitergabe">
+      <h2>5. Link und QR-Code</h2>
+      <table class="vergleich">
+        <thead><tr><th>Weg</th><th>geeignet für</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PDF</strong><br><small>„⤓ PDF“, „↗ PDF teilen …“</small></td><td>Ausdruck und Daten in einem: Messenger, E-Mail, USB-Stick</td></tr>
+          <tr><td><strong>Link</strong><br><small>„▦ Link &amp; QR-Code“</small></td><td>schnell per Messenger oder E-Mail; sehr lange Links kürzen manche Messenger</td></tr>
+          <tr><td><strong>QR-Code</strong><br><small>„▦ Link &amp; QR-Code“</small></td><td>von Gerät zu Gerät oder ausgedruckt</td></tr>
+        </tbody>
+      </table>
+      <p class="hinweis">Alle drei Wege enthalten sämtliche Felder. Kennung, Organisation und Logo aus „Kopf und Schrift“ gehen nur als Bild der PDF mit.</p>
+      <h3>Senden</h3>
+      <ul>
+        <li>Im Dialog „Link &amp; QR-Code“: <strong>„Link kopieren“</strong>, <strong>„Link teilen …“</strong> (Teilen-Menü),
+          <strong>„QR-Code als PNG“</strong> (Bild des angezeigten Codes) und <strong>„QR-Codes als PDF“</strong> (alle Codes zum Ausdrucken).</li>
+        <li>Lange Aufträge werden auf <strong>mehrere QR-Codes</strong> verteilt („Code 1 von 3“ – mit ‹ › blättern).
+          Alle Codes nacheinander einlesen.</li>
+        <li>Link und QR-Code verweisen auf <code>https://einsatzauftrag.tz-lehrte.de/</code>. Die Daten stehen hinter dem „#“ und werden
+          nicht an einen Server übertragen. <strong>Wer den Link oder Code hat, kann den Auftrag lesen.</strong></li>
+      </ul>
+      <h3>Empfangen</h3>
+      <ul>
+        <li><strong>Link:</strong> einfach öffnen – der Einsatzauftrag wird eingelesen.</li>
+        <li><strong>QR-Code:</strong> in der Liste (☰ auf dem Handy) <strong>„▦ QR-Code einlesen“</strong> →
+          <strong>„Kamera starten“</strong> oder <strong>„Foto/Bild wählen“</strong> (Foto oder Screenshot eines Codes), dann „Übernehmen“.</li>
+        <li><strong>PDF oder Sicherungsdatei:</strong> in der Liste <strong>„⤒ Auftrag einlesen (PDF/Datei)“</strong>. PDFs und Links von
+          einsatzauftrag.app lassen sich ebenfalls einlesen.</li>
+        <li><strong>Handy als Scanner (PC ohne Kamera):</strong> Am PC „▦ QR-Code einlesen“ → <strong>„📱 Handy als Scanner“</strong>.
+          Den angezeigten Code mit der Kamera des Smartphones scannen; die App öffnet sich dort als <strong>„Scanner für PC“</strong>.
+          Jeder QR-Code, den das Handy dann liest, wird an den PC übertragen. Mit <strong>„Beenden“</strong> (Handy) bzw.
+          <strong>„Verbindung beenden“</strong> (PC) wird getrennt.
+          <br><small>Für den Verbindungsaufbau brauchen PC und Handy Internet; vermittelt wird über den öffentlichen Dienst PeerJS.
+          Die Inhalte gehen verschlüsselt von Gerät zu Gerät.</small></li>
+      </ul>
+      <h3>Was beim erneuten Einlesen passiert</h3>
+      <ul>
+        <li>Eingelesene Aufträge kommen <strong>neu in die Liste</strong> und sind mit „Eingelesen“ gekennzeichnet.</li>
+        <li>Ist genau derselbe Auftrag schon da, wird er nur geöffnet.</li>
+        <li>Eine geänderte Fassung wird <strong>zusätzlich</strong> abgelegt. Überschrieben wird nie etwas – bei Bedarf die alte Fassung löschen.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="tabelle">
+      <h2>6. Viele Aufträge aus Excel oder CSV</h2>
+      <ol>
+        <li>In der Liste <strong>„▤ Excel-/CSV-Tabelle“</strong> öffnen und <strong>„⤓ Excel-Vorlage“</strong> oder
+          <strong>„⤓ CSV-Vorlage“</strong> speichern.</li>
+        <li>Ausfüllen: <strong>eine Zeile je Einsatzauftrag</strong>, eine Spalte je Feld. Die Excel-Vorlage hat ein Blatt „Beispiel“ und ein
+          Blatt „Anleitung“ mit allen Spalten. In der CSV-Vorlage steht eine Beispielzeile – vorher löschen.</li>
+        <li><strong>„⤒ Tabelle wählen“</strong>: Die App zeigt alle gefundenen Aufträge mit ihrer Seitenzahl.</li>
+        <li><strong>„⤓ Alle in einer PDF“</strong> speichert alle Aufträge in einer Datei (jeder auf einer neuen Seite), oder
+          <strong>„In die Liste übernehmen“</strong> legt sie einzeln in der App an.</li>
+      </ol>
+      <ul>
+        <li>Möglich sind Excel (.xlsx) und CSV mit Semikolon, Komma oder Tabulator. Die Reihenfolge der Spalten ist egal, leere Zeilen
+          werden übersprungen, unbekannte Spalten gemeldet.</li>
+        <li>Zeilenumbrüche in einer Zelle (Alt+Eingabe) bleiben erhalten. In Spalte 5 beginnt eine Leerzeile eine neue Zeile im Vordruck.</li>
+        <li>Spalte „Übung“: „ja“ oder „x“ setzt das Wasserzeichen.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="kopf">
+      <h2>7. Kopf und Schrift</h2>
+      <p><strong>„⚙ Kopf und Schrift“</strong> gilt für alle Einsatzaufträge auf diesem Gerät und wird nicht mit Link, QR-Code oder Sicherung weitergegeben:</p>
+      <ul>
+        <li><strong>Kennung</strong> links im Kopf (ohne Eintrag „Fb Fü 3“) und <strong>Organisation</strong> rechts (ohne Eintrag „Technisches Hilfswerk“).</li>
+        <li><strong>„Logo wählen“</strong> setzt ein eigenes Bild rechts in den Kopf, <strong>„Logo entfernen“</strong> nimmt es wieder heraus.</li>
+        <li><strong>„Immer Schrift 10 pt“</strong> schaltet das automatische Verkleinern ab.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="liste">
+      <h2>8. Liste, Sicherung, Löschen</h2>
+      <ul>
+        <li>Links (auf dem Handy über <strong>☰</strong>) stehen alle Einsatzaufträge auf dem Gerät, der zuletzt bearbeitete oben;
+          antippen zum Öffnen. <strong>EA</strong> = Einsatzauftrag, <strong>ÜB</strong> = Übung, grau = noch leer.
+          Darunter stehen Einsatz und letzte Änderung als <code>TThhmmMMMJJ</code> (z. B. <code>151534DEZ26</code>).</li>
+        <li><strong>„⤓ Alle als Datei sichern“</strong> speichert alle ausgefüllten Einsatzaufträge in einer Datei; einlesen über
+          „⤒ Auftrag einlesen (PDF/Datei)“.</li>
+        <li><strong>„Vom Gerät löschen“</strong> entfernt den geöffneten Einsatzauftrag von diesem Gerät (nach Rückfrage; dort kann mit
+          <strong>„PDF sichern“</strong> vorher noch die PDF gespeichert werden). Weitergegebene Fassungen bleiben erhalten.</li>
+        <li><strong>„← Alle Apps“</strong> führt zur Übersicht der TZ-Apps, <strong>„Anleitung“</strong> (auf dem Handy „?“)
+          zu dieser Seite.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="darstellung">
+      <h2>9. Darstellung hell/dunkel</h2>
+      <p>Oben im Kopf schaltet der Knopf <strong>„Darstellung: Automatisch“</strong> (auf dem Handy nur das Symbol) bei jedem
+        Tippen weiter: <strong>Automatisch → Hell → Dunkel</strong> → Automatisch …</p>
+      <ul>
+        <li><strong>Automatisch</strong> (Standard) übernimmt die Systemeinstellung des Geräts bzw. Browsers.</li>
+        <li>Die Wahl bleibt auf dem Gerät gespeichert und gilt auch für Anleitung und Impressum.</li>
+        <li>Vorschau, PDF und Ausdruck bleiben immer ein helles Blatt.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="wichtig">
+      <h2>10. Wichtig zu wissen</h2>
+      <ul>
+        <li>Die Daten liegen <strong>nur im Browser dieses Geräts</strong>. Werden die Browserdaten gelöscht oder wird im
+          privaten Modus gearbeitet, sind sie weg. Deshalb wichtige Einsatzaufträge als PDF oder Datei sichern.</li>
+        <li>Datum und Uhrzeit kommen von der Uhr des Geräts – sie sollte richtig gehen.</li>
+        <li>In der PDF stehen nur Zeichen, die die Standardschrift kennt; „→“ wird zu „-&gt;“, Emojis werden zu „?“.</li>
+        <li>Kein amtliches Angebot des THW. Grundlage der App ist
+          <a href="https://github.com/wattnpapa/einsatzauftrag" target="_blank" rel="noopener">wattnpapa/einsatzauftrag</a> von
+          Johannes Rudolph, Lizenz EUPL-1.2.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <a href="./">Einsatzauftrag</a> ·
+    <a href="https://github.com/lukas2138/tz-app-einsatzauftrag" target="_blank" rel="noopener">Quellcode</a> ·
+    <a href="impressum.html">Impressum</a>
+  </footer>
+</body>
+</html>
