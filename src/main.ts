@@ -2,6 +2,7 @@ import './style.css';
 import { bezeichnung, dateiName, folgeauftrag, gleicher } from './auftrag';
 import { LANGER_LINK, TeileSammler, ausPdf, dateiInhalt, dateiLesen, istPdf, lesen, linkFuer, qrInhalte, type Teil } from './codec';
 import { dekodiereCsv, leseCsv, schreibeCsv } from './csv';
+import { ETB_ADRESSE, ETB_FENSTER, EtbBruecke, anEtbUebergeben } from './etb';
 import { fuehrungText, fuehrungZeilen, hatInhalt, istJa, leseTabelle, vorlageTabelle, type Feldschluessel, type Tabellenzeile, type Werte } from './felder';
 import { empfangen, scannerAdresse, scannerKennungAusAdresse, verbinden, type Empfaenger, type Sender } from './fernscanner';
 import { leseLogo } from './logo';
@@ -341,6 +342,37 @@ $('btn-link-teilen').addEventListener('click', () => {
 });
 beiKlick('btn-qr-png', () => qrPngSpeichern(qrCodes[qrIndex] ?? '', aktivDatei(qrCodes.length > 1 ? `_QR_${qrIndex + 1}von${qrCodes.length}.png` : '_QR.png')));
 beiKlick('btn-qr-pdf', async () => herunterladen(await qrPdf(qrCodes, `Einsatzauftrag ${bezeichnung(aktiv.werte)}`), aktivDatei('_QR-Codes.pdf')));
+
+// ---------- Übergabe an das Einsatztagebuch (Issue #3) ----------
+
+const btnEtb = $<HTMLButtonElement>('btn-etb');
+const bruecke = new EtbBruecke(() => {
+  const einsatz = bruecke.tabs[0]?.einsatz;
+  btnEtb.title = bruecke.vorhanden
+    ? `Einsatztagebuch ist bereits geöffnet${einsatz ? ` („${einsatz}“)` : ''} – der Einsatzauftrag geht in diesen Tab.`
+    : 'Öffnet das Einsatztagebuch in einem neuen Tab.';
+});
+const ergebnisMelden = (r: { ok: boolean; text: string }, zusatz = ''): void => melden(`${r.ok ? '✓' : '⚠'} ${r.text}${r.ok ? zusatz : ''}`, 10000);
+
+beiKlick('btn-etb', async () => {
+  if (!hatInhalt(aktiv.werte)) throw new Error('Der Einsatzauftrag ist noch leer.');
+  const bytes = new Uint8Array(pdfErzeugen([aktiv.werte], kopf));
+  if (bruecke.vorhanden) {
+    melden('Einsatzauftrag wird an das geöffnete Einsatztagebuch übergeben …');
+    const r = await bruecke.senden(bytes);
+    if (r) ergebnisMelden(r, ' Das Einsatztagebuch ist bereits in einem Tab geöffnet – bitte dorthin wechseln.');
+    else melden('Das Einsatztagebuch ist nicht mehr geöffnet. Bitte noch einmal „→ An ETB übergeben“ tippen – es öffnet sich dann neu.', 8000);
+    return;
+  }
+  // Fenster direkt im Klick öffnen, sonst blockiert der Browser das Pop-up.
+  // Der feste Fenstername sorgt dafür, dass ein von hier geöffneter ETB-Tab wiederverwendet wird.
+  const w = window.open(`${ETB_ADRESSE}#einsatzauftrag-empfang`, ETB_FENSTER);
+  if (!w) {
+    throw new Error('Das Einsatztagebuch konnte nicht geöffnet werden (Pop-up blockiert?). Alternativ die PDF speichern und im ETB über „➤ Einsatzauftrag übernehmen“ einlesen.');
+  }
+  melden('Einsatztagebuch wird geöffnet …');
+  ergebnisMelden(await anEtbUebergeben(w, Promise.resolve({ name: aktivDatei('.pdf'), bytes })));
+});
 
 // ---------- Einlesen (Link, QR-Code, Datei) ----------
 

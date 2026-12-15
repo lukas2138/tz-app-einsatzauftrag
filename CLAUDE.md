@@ -19,6 +19,10 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
 - Grundsätze der App: Daten bleiben lokal; Einlesen überschreibt nie einen vorhandenen Auftrag; Text in den Abschnitten
   wird in der PDF nie abgeschnitten; kein THW-Zeichen im Repository.
 - Felder, Tabellenspalten und Einlesen kommen aus `src/felder.ts`; `data-feld` in `index.html` verweist darauf.
+- Schnittstelle zur App Einsatztagebuch (`tz-app-einsatztagebuch`, Issue #3), Aufbau wie in tz-app-meldung (`src/etb.ts`):
+  `tz-etb-bereit` → `tz-einsatzauftrag` { name, pdf } → `tz-etb-ergebnis`, neuer Tab über `#einsatzauftrag-empfang`,
+  offene Tabs über das iframe `bruecke.html`. Das ETB liest die Daten aus dem PDF-Eintrag `einsatzauftrag:v1:` und die
+  Feldnamen aus `src/felder.ts` – Änderungen dort in `src/einsatzauftrag.ts` des ETB nachziehen.
 
 ## Herkunft und Lizenz (EUPL-1.2)
 
