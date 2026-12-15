@@ -23,6 +23,10 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
   `tz-etb-bereit` → `tz-einsatzauftrag` { name, pdf } → `tz-etb-ergebnis`, neuer Tab über `#einsatzauftrag-empfang`,
   offene Tabs über das iframe `bruecke.html`. Das ETB liest die Daten aus dem PDF-Eintrag `einsatzauftrag:v1:` und die
   Feldnamen aus `src/felder.ts` – Änderungen dort in `src/einsatzauftrag.ts` des ETB nachziehen.
+- Verbindung zu einem Einsatztagebuch auf einem anderen Gerät (Issue #4): `src/kopplung.ts` (Technik, gleichlautend in
+  tz-app-einsatztagebuch, tz-app-meldung, tz-app-einsatzauftrag, tz-app-atemschutzueberwachung und tz-app-abstuetzen, samt
+  `test/kopplung.test.ts`) und `src/geraete.ts` (Bedienung, gleichlautend in den vier sendenden Apps). Änderungen überall
+  nachziehen, sonst verstehen sich die Apps nicht mehr. `VITE_PEER_SERVER` muss in allen Apps gleich sein.
 
 ## Herkunft und Lizenz (EUPL-1.2)
 

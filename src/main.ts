@@ -4,6 +4,7 @@ import { LANGER_LINK, TeileSammler, ausPdf, dateiInhalt, dateiLesen, istPdf, les
 import { dekodiereCsv, leseCsv, schreibeCsv } from './csv';
 import { ETB_ADRESSE, ETB_FENSTER, EtbBruecke, anEtbUebergeben } from './etb';
 import { fuehrungText, fuehrungZeilen, hatInhalt, istJa, leseTabelle, vorlageTabelle, type Feldschluessel, type Tabellenzeile, type Werte } from './felder';
+import { etbGeraet } from './geraete';
 import { empfangen, scannerAdresse, scannerKennungAusAdresse, verbinden, type Empfaenger, type Sender } from './fernscanner';
 import { leseLogo } from './logo';
 import { pdfErzeugen, satz } from './pdf';
@@ -354,9 +355,11 @@ const bruecke = new EtbBruecke(() => {
 });
 const ergebnisMelden = (r: { ok: boolean; text: string }, zusatz = ''): void => melden(`${r.ok ? '✓' : '⚠'} ${r.text}${r.ok ? zusatz : ''}`, 10000);
 
-beiKlick('btn-etb', async () => {
+async function etbUebergeben(aufDiesemGeraet = false): Promise<void> {
   if (!hatInhalt(aktiv.werte)) throw new Error('Der Einsatzauftrag ist noch leer.');
   const bytes = new Uint8Array(pdfErzeugen([aktiv.werte], kopf));
+  // Mit dem Einsatztagebuch auf einem anderen Gerät verbunden (Issue #4)
+  if (anderesGeraet.gekoppelt && !aufDiesemGeraet) return anderesGeraet.uebergeben(() => bytes);
   if (bruecke.vorhanden) {
     melden('Einsatzauftrag wird an das geöffnete Einsatztagebuch übergeben …');
     const r = await bruecke.senden(bytes);
@@ -372,7 +375,9 @@ beiKlick('btn-etb', async () => {
   }
   melden('Einsatztagebuch wird geöffnet …');
   ergebnisMelden(await anEtbUebergeben(w, Promise.resolve({ name: aktivDatei('.pdf'), bytes })));
-});
+}
+const anderesGeraet = etbGeraet({ app: 'einsatzauftrag', melden, lokal: () => void mitKnopf(btnEtb, () => etbUebergeben(true)) });
+beiKlick('btn-etb', () => etbUebergeben());
 
 // ---------- Einlesen (Link, QR-Code, Datei) ----------
 
