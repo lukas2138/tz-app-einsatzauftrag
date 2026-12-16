@@ -34,7 +34,9 @@ self.addEventListener('fetch', (e) => {
     caches.open(CACHE).then(async (c) => {
       if (seite) {
         try {
-          const r = await fetch(req, { cache: 'no-cache' });
+          // Im WLAN ohne Internet kann eine Anfrage lange hängen – dann nach 4 s die gespeicherte Fassung nehmen
+          const bekannt = await c.match(req, { ignoreSearch: true, ignoreVary: true });
+          const r = await fetch(req, { cache: 'no-cache', ...(bekannt ? { signal: AbortSignal.timeout(4000) } : {}) });
           if (r.ok) c.put(req, r.clone());
           return r;
         } catch {
